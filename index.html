@@ -138,7 +138,7 @@
       <!-- Roadmap -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
         <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-          <i data-lucide="route" class="w-5 h-5 text-blue-600"></i> Roadmap Proses REPP
+          <i data-lucide="route" class="w-5 h-5 text-blue-600"></i> Proses REPP
         </h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <div class="flex gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
@@ -271,19 +271,16 @@
         </div>
       </div>
 
-      <!-- Officer Contact -->
+      <!-- Official Support Contact -->
       <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Pegawai Perkhidmatan Pekerjaan</p>
-          <p class="text-base font-bold mt-0.5">Muhammad Shahril Bin Muhammad Taufik</p>
-          <p class="text-xs text-slate-300 mt-1">019-6378036 · shahril.taufik@perkeso.gov.my</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Bantuan Rasmi</p>
+          <p class="text-base font-bold mt-0.5">Khidmat Pelanggan PERKESO</p>
+          <p class="text-xs text-slate-300 mt-1">Talian Rasmi: 1-300-22-8000 · Rujuk Pegawai Perkhidmatan Pekerjaan anda untuk urusan kes.</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <a href="tel:+60196378036" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold inline-flex items-center gap-1.5 transition">
-            <i data-lucide="phone" class="w-3.5 h-3.5"></i> Telefon
-          </a>
-          <a href="mailto:shahril.taufik@perkeso.gov.my" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-semibold inline-flex items-center gap-1.5 transition">
-            <i data-lucide="mail" class="w-3.5 h-3.5"></i> E-mel
+          <a href="tel:1300228000" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i> 1-300-22-8000
           </a>
         </div>
       </div>
@@ -667,14 +664,20 @@
         <h2 class="text-xl font-bold text-slate-900 mb-1 flex items-center gap-2">
           <i data-lucide="calculator" class="w-5 h-5 text-blue-600"></i> Anggaran Kiraan EMP &amp; EBSA
         </h2>
-        <p class="text-sm text-slate-600 mb-5">
-          Gunakan alat ini untuk menganggar kadar peratusan EMP bulanan dan baki EBSA (50% daripada baki EMP, berkuat kuasa 1 Oktober 2026). Kiraan sebenar tertakluk kepada Gaji Andaian &amp; kelulusan rasmi PERKESO.
+        <p class="text-sm text-slate-600 mb-4">
+          Kiraan ini menggunakan <strong>Gaji Bulanan Andaian</strong> mengikut jadual lingkungan gaji Akta 800 (titik tengah setiap lingkungan RM100, siling gaji RM6,000 = Gaji Andaian maksimum <strong>RM5,950</strong>) serta kadar EBSA 50% baki EMP.
         </p>
+        <div class="mb-5">
+          <a href="https://lmx.perkeso.gov.my/kalkulator-faedah.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-semibold text-blue-800 transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Buka Kalkulator Faedah Rasmi PERKESO
+          </a>
+        </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
           <div>
-            <label for="calc-salary" class="block text-xs font-semibold text-slate-700 mb-1.5">Anggaran Gaji Andaian (RM) <span class="font-normal text-slate-500">· Maks siling RM6,000</span></label>
+            <label for="calc-salary" class="block text-xs font-semibold text-slate-700 mb-1.5">Gaji Bulanan Sebenar (RM) <span class="font-normal text-slate-500">· Siling RM6,000</span></label>
             <input id="calc-salary" type="number" min="0" step="100" value="2500" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <p class="mt-1.5 text-[11px] text-slate-600">Gaji Andaian (Akta 800): <strong id="calc-assumed-wage" class="text-blue-700">RM 2,450.00</strong></p>
           </div>
           <div>
             <label for="calc-months" class="block text-xs font-semibold text-slate-700 mb-1.5">Bilangan EMP yang Sudah Diterima</label>
@@ -691,7 +694,7 @@
         </div>
 
         <div id="calc-ceiling-note" class="hidden mb-5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-          Gaji yang dimasukkan melebihi had siling. Mengikut Akta 800 (berkuat kuasa 1 Oktober 2024), kiraan dihadkan pada <strong>had siling gaji RM6,000.00 sebulan</strong>.
+          Gaji yang dimasukkan melebihi had siling RM6,000. Mengikut Akta 800 (berkuat kuasa 1 Oktober 2024), kiraan dihadkan pada <strong>Gaji Andaian maksimum RM5,950.00 sebulan</strong>.
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
@@ -723,7 +726,7 @@
           </table>
         </div>
         <p class="mt-4 text-xs text-slate-500">
-          * Nota: Kiraan ini adalah ilustrasi rujukan sahaja berdasarkan had siling gaji SIP/EIS <strong>RM6,000 sebulan</strong> (berkuat kuasa 1 Oktober 2024) dan kadar peratusan REPP (EMP 1: 80%, EMP 2: 50%, EMP 3–4: 40%, EMP 5–6: 30%; EBSA: 50% daripada baki EMP). Jumlah kelayakan sebenar dan tempoh maksimum (3–6 bulan) bergantung pada Gaji Andaian, syarat caruman &amp; kelulusan rasmi PERKESO.
+          * Nota: Kiraan ini menggunakan <strong>Gaji Bulanan Andaian</strong> Akta 800 (titik tengah setiap lingkungan RM100, siling gaji RM6,000 = Gaji Andaian maksimum <strong>RM5,950</strong>, berkuat kuasa 1 Oktober 2024) dan kadar REPP (EMP 1: 80%, EMP 2: 50%, EMP 3–4: 40%, EMP 5–6: 30%; EBSA: 50% daripada baki EMP). Jumlah sebenar bergantung pada purata Gaji Andaian sehingga 6 bulan terakhir &amp; semakan rasmi PERKESO.
         </p>
       </div>
     </section>
@@ -887,10 +890,25 @@
 
     const WAGE_CEILING = 6000;
 
+    function getAssumedMonthlyWage(w) {
+      if (w <= 0) return 0;
+      if (w <= 30) return 20;
+      if (w <= 50) return 40;
+      if (w <= 70) return 60;
+      if (w <= 100) return 85;
+      if (w <= 140) return 120;
+      if (w <= 200) return 170;
+      if (w > WAGE_CEILING) return 5950;
+      const bandTop = Math.ceil(w / 100) * 100;
+      return Math.min(bandTop - 50, 5950);
+    }
+
     function updateCalculator() {
       const rawSalary = Math.max(0, parseFloat(document.getElementById('calc-salary').value) || 0);
-      const salary = Math.min(rawSalary, WAGE_CEILING);
+      const salary = getAssumedMonthlyWage(rawSalary);
       const taken = parseInt(document.getElementById('calc-months').value, 10) || 0;
+      const assumedEl = document.getElementById('calc-assumed-wage');
+      if (assumedEl) assumedEl.textContent = formatRM(salary);
       const ceilingNote = document.getElementById('calc-ceiling-note');
       if (ceilingNote) ceilingNote.classList.toggle('hidden', rawSalary <= WAGE_CEILING);
 
