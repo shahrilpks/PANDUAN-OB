@@ -82,13 +82,20 @@
 
     @media print {
       @page { size: A4; margin: 10mm; }
-      html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+      html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; height: auto !important; }
       header, footer, nav, #rb-editor-col, #rb-toolbar, #rb-social-section, #lightbox, #rb-modal, #rb-toast,
       .tab-panel:not(#tab-resume), #slide-indicator-bar { display: none !important; }
-      main { max-width: none !important; padding: 0 !important; margin: 0 !important; }
-      #tab-resume { display: block !important; }
-      #rb-layout-grid { display: block !important; }
-      #rb-preview-col { width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      main, #tab-resume, #rb-layout-grid, #rb-preview-col, #rb-preview-wrap {
+        display: block !important;
+        overflow: visible !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-width: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        position: static !important;
+      }
       #rb-preview-wrap { border: none !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; }
       .rb-sheet { box-shadow: none !important; border: none !important; border-radius: 0 !important; max-width: 100% !important; width: 100% !important; min-height: auto !important; padding: 4mm 2mm !important; margin: 0 !important; }
       .rb-sheet.tpl-compact { padding: 2mm 2mm !important; }
@@ -2186,10 +2193,10 @@
         showToast(t().toastCleared);
       });
 
-      // Print / Save PDF
+      // Print / Save PDF (synchronous call for reliable mobile/desktop browser print)
       document.getElementById('rb-btn-print').addEventListener('click', () => {
         showToast(t().toastPrint);
-        setTimeout(() => window.print(), 250);
+        window.print();
       });
 
       // Initial render
