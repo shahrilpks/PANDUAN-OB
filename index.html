@@ -22,6 +22,78 @@
     .present-mode main { max-width: 68rem; }
     .present-mode .present-scale { font-size: 1.08rem; }
     #lightbox.open { display: flex; }
+    /* ===== Pembina Resume ATS ===== */
+    .rb-sheet {
+      background: #ffffff;
+      color: #111827;
+      width: 100%;
+      max-width: 210mm;
+      min-height: 250mm;
+      margin: 0 auto;
+      padding: 16mm 14mm;
+      box-sizing: border-box;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      line-height: 1.45;
+      font-size: 13px;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+    @media (max-width: 640px) {
+      .rb-sheet { padding: 18px 14px; min-height: auto; font-size: 12.5px; }
+    }
+    /* Template 1: ATS Classic (Black & White) */
+    .rb-sheet.tpl-classic { font-family: Georgia, 'Times New Roman', serif; color: #000000; }
+    .rb-sheet.tpl-classic .rb-name { font-size: 22px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: #000000; }
+    .rb-sheet.tpl-classic .rb-target { font-size: 12.5px; font-weight: 600; color: #222222; margin-top: 2px; }
+    .rb-sheet.tpl-classic .rb-contact { font-size: 11.5px; color: #111111; margin-top: 5px; }
+    .rb-sheet.tpl-classic .rb-header { border-bottom: 1.5px solid #000000; padding-bottom: 8px; margin-bottom: 12px; }
+    .rb-sheet.tpl-classic .rb-sec-title { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #000000; border-bottom: 1px solid #000000; padding-bottom: 2px; margin: 13px 0 6px; }
+    /* Template 2: Clean Modern (Soft Navy) */
+    .rb-sheet.tpl-modern { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #1e293b; }
+    .rb-sheet.tpl-modern .rb-name { font-size: 23px; font-weight: 800; color: #1e3a5f; letter-spacing: -0.01em; }
+    .rb-sheet.tpl-modern .rb-target { font-size: 13px; font-weight: 600; color: #3b5e8c; margin-top: 2px; }
+    .rb-sheet.tpl-modern .rb-contact { font-size: 11.5px; color: #475569; margin-top: 6px; }
+    .rb-sheet.tpl-modern .rb-header { border-bottom: 2px solid #1e3a5f; padding-bottom: 10px; margin-bottom: 13px; }
+    .rb-sheet.tpl-modern .rb-sec-title { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #1e3a5f; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin: 14px 0 7px; }
+    /* Template 3: Compact 1-Page (Teal Accent) */
+    .rb-sheet.tpl-compact { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #1e293b; padding: 11mm 12mm; font-size: 12px; line-height: 1.35; }
+    .rb-sheet.tpl-compact .rb-name { font-size: 20px; font-weight: 800; color: #0f766e; }
+    .rb-sheet.tpl-compact .rb-target { font-size: 12px; font-weight: 600; color: #115e59; margin-top: 1px; }
+    .rb-sheet.tpl-compact .rb-contact { font-size: 11px; color: #475569; margin-top: 4px; }
+    .rb-sheet.tpl-compact .rb-header { border-bottom: 2px solid #0f766e; padding-bottom: 7px; margin-bottom: 9px; }
+    .rb-sheet.tpl-compact .rb-sec-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #0f766e; border-bottom: 1px solid #99f6e4; padding-bottom: 2px; margin: 9px 0 4px; }
+
+    .rb-header-flex { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .rb-photo-box { width: 78px; height: 96px; flex-shrink: 0; border-radius: 4px; border: 1px solid #cbd5e1; overflow: hidden; background: #f1f5f9; display: flex; align-items: center; justify-content: center; }
+    .rb-photo-box img, .rb-photo-box svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rb-sheet ul.rb-bullets { margin: 3px 0 0 18px; padding: 0; list-style-type: disc; }
+    .rb-sheet ul.rb-bullets li { margin-bottom: 1.5px; }
+    .rb-item { margin-bottom: 8px; }
+    .rb-sheet.tpl-compact .rb-item { margin-bottom: 5px; }
+    .rb-item-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; }
+    .rb-item-title { font-weight: 700; }
+    .rb-item-date { font-size: 11px; color: #475569; white-space: nowrap; }
+    .rb-item-sub { font-size: 11.5px; color: #334155; font-style: italic; }
+
+    #rb-modal.open { display: flex; }
+    #rb-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+
+    @media print {
+      @page { size: A4; margin: 10mm; }
+      html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; }
+      header, footer, nav, #rb-editor-col, #rb-toolbar, #rb-social-section, #lightbox, #rb-modal, #rb-toast,
+      .tab-panel:not(#tab-resume), #slide-indicator-bar { display: none !important; }
+      main { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+      #tab-resume { display: block !important; }
+      #rb-layout-grid { display: block !important; }
+      #rb-preview-col { width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      #rb-preview-wrap { border: none !important; padding: 0 !important; background: transparent !important; box-shadow: none !important; }
+      .rb-sheet { box-shadow: none !important; border: none !important; border-radius: 0 !important; max-width: 100% !important; width: 100% !important; min-height: auto !important; padding: 4mm 2mm !important; margin: 0 !important; }
+      .rb-sheet.tpl-compact { padding: 2mm 2mm !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col overflow-x-hidden">
@@ -65,6 +137,9 @@
         <button type="button" data-tab="kalkulator" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 text-slate-300 hover:bg-slate-800">
           <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Kiraan EMP &amp; EBSA
         </button>
+        <button type="button" data-tab="resume" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 text-slate-300 hover:bg-slate-800">
+          <i data-lucide="file-badge" class="w-3.5 h-3.5"></i> Pembina Resume
+        </button>
       </div>
     </nav>
   </header>
@@ -73,7 +148,7 @@
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 present-scale min-w-0 overflow-x-hidden">
 
     <!-- Slide Indicator Bar (visible nicely in both modes) -->
-    <div class="mb-5 flex items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-4 py-2.5 shadow-sm">
+    <div id="slide-indicator-bar" class="mb-5 flex items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-4 py-2.5 shadow-sm">
       <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 min-w-0 flex-1">
         <span class="font-bold text-blue-700 shrink-0" id="slide-counter">1 / 5</span>
         <span class="text-slate-300 shrink-0">|</span>
@@ -805,8 +880,239 @@
     </section>
 
 
+    <!-- TAB 6: PEMBINA RESUME ATS -->
+    <section id="tab-resume" class="tab-panel space-y-5 min-w-0">
+
+      <!-- Toolbar & Privacy Notice -->
+      <div id="rb-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="file-badge" class="w-5 h-5 text-blue-600 shrink-0"></i>
+              <span id="rb-title">Pembina Resume ATS</span>
+            </h2>
+            <p id="rb-subtitle" class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              100% dalam pelayar anda (tiada data dihantar ke server luar, patuh privasi PDPA).
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- BM / EN Switch -->
+            <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold">
+              <button type="button" id="rb-lang-bm" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white transition">BM</button>
+              <button type="button" id="rb-lang-en" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">EN</button>
+            </div>
+            <button type="button" id="rb-btn-sample" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i> <span id="rb-lbl-sample">Isi Contoh Dummy</span>
+            </button>
+            <button type="button" id="rb-btn-clear" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5 shrink-0"></i> <span id="rb-lbl-clear">Kosongkan Semua</span>
+            </button>
+            <button type="button" id="rb-btn-print" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="printer" class="w-3.5 h-3.5 shrink-0"></i> <span id="rb-lbl-print">Muat Turun / Cetak PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Template & Section Order Controls -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+          <div>
+            <p id="rb-lbl-template" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Pilih Template Mesra ATS</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button type="button" data-tpl="classic" class="rb-tpl-btn px-3 py-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-900 text-xs font-bold text-left transition">
+                <span class="block" id="rb-tpl-classic-name">ATS Klasik</span>
+                <span class="text-[10px] font-medium text-slate-600" id="rb-tpl-classic-desc">Hitam-putih, selamat</span>
+              </button>
+              <button type="button" data-tpl="modern" class="rb-tpl-btn px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold text-left transition">
+                <span class="block" id="rb-tpl-modern-name">Moden Kemas</span>
+                <span class="text-[10px] font-medium text-slate-500" id="rb-tpl-modern-desc">Biru navy lembut</span>
+              </button>
+              <button type="button" data-tpl="compact" class="rb-tpl-btn px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold text-left transition">
+                <span class="block" id="rb-tpl-compact-name">Padat 1 Muka</span>
+                <span class="text-[10px] font-medium text-slate-500" id="rb-tpl-compact-desc">Aksen hijau teal</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div class="flex-1">
+              <p id="rb-lbl-order" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Urutan Bahagian</p>
+              <div class="inline-flex w-full sm:w-auto rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs font-semibold">
+                <button type="button" id="rb-order-exp" class="flex-1 sm:flex-none px-3 py-2 rounded-lg bg-slate-900 text-white transition">Pengalaman Dulu</button>
+                <button type="button" id="rb-order-edu" class="flex-1 sm:flex-none px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Pendidikan Dulu</button>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 shrink-0">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
+              <span id="rb-lbl-privacy">Disimpan lokal dalam peranti</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editor + Live A4 Preview Grid -->
+      <div id="rb-layout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Left Column: Editor Form -->
+        <div id="rb-editor-col" class="lg:col-span-5 space-y-4 min-w-0">
+
+          <!-- Widget Semakan Kelengkapan ATS (6 Kriteria) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 id="rb-ats-title" class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                <span>Semakan Kelengkapan ATS</span>
+              </h3>
+              <span id="rb-ats-score" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">0 / 6</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden mb-3">
+              <div id="rb-ats-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <ul id="rb-ats-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5 text-xs"></ul>
+          </div>
+
+          <!-- Bahagian 1: Maklumat Peribadi -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <h3 id="rb-s1-title" class="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">1. Maklumat Peribadi</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="sm:col-span-2">
+                <label for="rb-fullName" id="rb-lbl-fullName" class="block text-[11px] font-semibold text-slate-700 mb-1">Nama Penuh *</label>
+                <input id="rb-fullName" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="rb-targetRole" id="rb-lbl-targetRole" class="block text-[11px] font-semibold text-slate-700 mb-1">Jawatan Sasaran (Pilihan)</label>
+                <input id="rb-targetRole" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label for="rb-location" id="rb-lbl-location" class="block text-[11px] font-semibold text-slate-700 mb-1">Bandar &amp; Negeri *</label>
+                <input id="rb-location" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label for="rb-phone" id="rb-lbl-phone" class="block text-[11px] font-semibold text-slate-700 mb-1">No. Telefon *</label>
+                <input id="rb-phone" type="tel" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label for="rb-email" id="rb-lbl-email" class="block text-[11px] font-semibold text-slate-700 mb-1">E-mel *</label>
+                <input id="rb-email" type="email" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label for="rb-link" id="rb-lbl-link" class="block text-[11px] font-semibold text-slate-700 mb-1">LinkedIn / Portfolio (Pilihan)</label>
+                <input id="rb-link" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+            </div>
+
+            <!-- Gambar Pasport (Pilihan, tersembunyi secara asal) -->
+            <div class="pt-2 border-t border-slate-100 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input id="rb-show-photo" type="checkbox" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+                  <span id="rb-lbl-showPhoto">Papar Gambar Pasport (Pilihan)</span>
+                </label>
+              </div>
+              <div id="rb-photo-controls" class="hidden space-y-2 bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <p id="rb-lbl-photoNote" class="text-[11px] text-slate-600">Disembunyikan secara asal untuk keserasian ATS maksimum. Gambar kekal dalam peranti anda.</p>
+                <div class="flex flex-wrap gap-2">
+                  <label class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold cursor-pointer inline-flex items-center gap-1 transition">
+                    <i data-lucide="upload" class="w-3 h-3"></i>
+                    <span id="rb-lbl-uploadPhoto">Muat Naik Gambar</span>
+                    <input id="rb-photo-input" type="file" accept="image/*" class="hidden" />
+                  </label>
+                  <button type="button" id="rb-btn-sample-photo" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-[11px] font-semibold inline-flex items-center gap-1 transition">
+                    <i data-lucide="user" class="w-3 h-3"></i>
+                    <span id="rb-lbl-samplePhoto">Cuba Contoh</span>
+                  </button>
+                  <button type="button" id="rb-btn-remove-photo" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-[11px] font-semibold inline-flex items-center gap-1 transition">
+                    <i data-lucide="x" class="w-3 h-3"></i>
+                    <span id="rb-lbl-removePhoto">Buang</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bahagian 2: Ringkasan Profil -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
+            <h3 id="rb-s2-title" class="text-sm font-bold text-slate-900">2. Ringkasan Profil</h3>
+            <textarea id="rb-summary" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+
+          <!-- Bahagian 3: Pengalaman Kerja -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="rb-s3-title" class="text-sm font-bold text-slate-900">3. Pengalaman Kerja</h3>
+              <button type="button" id="rb-add-exp" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-semibold inline-flex items-center gap-1 transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> <span id="rb-lbl-addExp">Tambah</span>
+              </button>
+            </div>
+            <p id="rb-lbl-expHint" class="text-[11px] text-slate-500">Satu baris huraian = satu poin bullet.</p>
+            <div id="rb-exp-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Bahagian 4: Pendidikan -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="rb-s4-title" class="text-sm font-bold text-slate-900">4. Pendidikan</h3>
+              <button type="button" id="rb-add-edu" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-semibold inline-flex items-center gap-1 transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> <span id="rb-lbl-addEdu">Tambah</span>
+              </button>
+            </div>
+            <div id="rb-edu-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Bahagian 5: Kemahiran & Bahasa -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <h3 id="rb-s5-title" class="text-sm font-bold text-slate-900">5. Kemahiran &amp; Bahasa</h3>
+            <div>
+              <label for="rb-skills" id="rb-lbl-skills" class="block text-[11px] font-semibold text-slate-700 mb-1">Kemahiran (asingkan dengan koma)</label>
+              <textarea id="rb-skills" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+            <div>
+              <label for="rb-languages" id="rb-lbl-languages" class="block text-[11px] font-semibold text-slate-700 mb-1">Bahasa</label>
+              <input id="rb-languages" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <!-- Bahagian 6: Sijil / Kursus (Pilihan) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
+            <h3 id="rb-s6-title" class="text-sm font-bold text-slate-900">6. Sijil / Kursus (Pilihan)</h3>
+            <p id="rb-lbl-certNote" class="text-[11px] text-slate-500">Lesen memandu atau lesen industri hanya perlu dimasukkan jika ada. Bahagian ini disembunyikan automatik pada PDF jika kosong.</p>
+            <textarea id="rb-certs" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+
+          <!-- Bahagian 7: Rujukan -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <h3 id="rb-s7-title" class="text-sm font-bold text-slate-900">7. Rujukan</h3>
+            <div class="flex flex-wrap gap-3 text-xs font-medium text-slate-700">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="radio" name="rb-ref-mode" value="request" checked class="text-blue-600 focus:ring-blue-500" />
+                <span id="rb-lbl-refReq">Tersedia atas permintaan</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="radio" name="rb-ref-mode" value="manual" class="text-blue-600 focus:ring-blue-500" />
+                <span id="rb-lbl-refManual">Senarai manual</span>
+              </label>
+            </div>
+            <textarea id="rb-refs-text" rows="3" class="hidden w-full px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Live A4 Preview -->
+        <div id="rb-preview-col" class="lg:col-span-7 min-w-0 lg:sticky lg:top-28">
+          <div id="rb-preview-wrap" class="bg-slate-200/70 border border-slate-300 rounded-2xl p-3 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-3 text-xs text-slate-600 print:hidden">
+              <span id="rb-lbl-preview" class="font-bold text-slate-700">Pratonton Langsung A4</span>
+              <span id="rb-lbl-previewHint" class="text-[11px] text-slate-500">1 kolum linear mesra ATS</span>
+            </div>
+            <article id="resume-sheet" class="rb-sheet tpl-classic"></article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- Media Sosial Rasmi MYFutureJobs Melaka -->
-    <section class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+    <section id="rb-social-section" class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <div>
           <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
@@ -847,6 +1153,28 @@
     </div>
   </div>
 
+  <!-- Resume Builder Confirmation Modal -->
+  <div id="rb-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 p-4 items-center justify-center">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h4 id="rb-modal-title" class="text-base font-bold text-slate-900">Kosongkan Semua Maklumat?</h4>
+          <p id="rb-modal-desc" class="text-xs sm:text-sm text-slate-600 mt-1">Semua draf resume yang diisi akan dipadam daripada peranti ini.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="rb-modal-cancel" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">Batal</button>
+        <button type="button" id="rb-modal-confirm" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-xs font-semibold text-white transition">Ya, Kosongkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="rb-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg transition-all duration-200 max-w-[90vw] text-center"></div>
+
   <!-- Footer -->
   <footer class="border-t border-slate-200 bg-white mt-auto">
     <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
@@ -861,7 +1189,8 @@
       { id: 'ecp', title: 'ECP (4+2) & Aplikasi MYFutureJobs' },
       { id: 'portal', title: 'Portal Lindung Kerjaya' },
       { id: 'emp-ebsa', title: 'Langkah Permohonan EMP & EBSA' },
-      { id: 'kalkulator', title: 'Anggaran Kiraan EMP & EBSA' }
+      { id: 'kalkulator', title: 'Anggaran Kiraan EMP & EBSA' },
+      { id: 'resume', title: 'Pembina Resume ATS' }
     ];
 
     let currentIdx = 0;
@@ -1052,6 +1381,825 @@
     if (window.lucide) lucide.createIcons();
     updateCalculator();
     switchTab('ringkasan');
+  </script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ats_resume_builder_v1';
+
+      const NEUTRAL_AVATAR_SVG =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 148" role="img" aria-label="Neutral silhouette">' +
+        '<rect width="120" height="148" fill="#e2e8f0"/>' +
+        '<circle cx="60" cy="52" r="24" fill="#94a3b8"/>' +
+        '<path d="M18 142c0-24 19-40 42-40s42 16 42 40" fill="#94a3b8"/>' +
+        '</svg>';
+
+      const I18N = {
+        bm: {
+          title: 'Pembina Resume ATS',
+          subtitle: '100% dalam pelayar anda (tiada data dihantar ke server luar, patuh privasi PDPA).',
+          sample: 'Isi Contoh Dummy',
+          clear: 'Kosongkan Semua',
+          print: 'Muat Turun / Cetak PDF',
+          template: 'Pilih Template Mesra ATS',
+          tplClassic: 'ATS Klasik',
+          tplClassicDesc: 'Hitam-putih, selamat',
+          tplModern: 'Moden Kemas',
+          tplModernDesc: 'Biru navy lembut',
+          tplCompact: 'Padat 1 Muka',
+          tplCompactDesc: 'Aksen hijau teal',
+          order: 'Urutan Bahagian',
+          expFirst: 'Pengalaman Dulu',
+          eduFirst: 'Pendidikan Dulu',
+          privacy: 'Disimpan lokal dalam peranti',
+          atsTitle: 'Semakan Kelengkapan ATS',
+          s1: '1. Maklumat Peribadi',
+          fullName: 'Nama Penuh *',
+          targetRole: 'Jawatan Sasaran (Pilihan)',
+          location: 'Bandar & Negeri *',
+          phone: 'No. Telefon *',
+          email: 'E-mel *',
+          link: 'LinkedIn / Portfolio (Pilihan)',
+          showPhoto: 'Papar Gambar Pasport (Pilihan)',
+          photoNote: 'Disembunyikan secara asal untuk keserasian ATS maksimum. Gambar kekal dalam peranti anda.',
+          uploadPhoto: 'Muat Naik Gambar',
+          samplePhoto: 'Cuba Contoh',
+          removePhoto: 'Buang',
+          s2: '2. Ringkasan Profil',
+          s3: '3. Pengalaman Kerja',
+          add: 'Tambah',
+          remove: 'Buang',
+          expHint: 'Satu baris huraian = satu poin bullet.',
+          s4: '4. Pendidikan',
+          s5: '5. Kemahiran & Bahasa',
+          skills: 'Kemahiran (asingkan dengan koma)',
+          languages: 'Bahasa',
+          s6: '6. Sijil / Kursus (Pilihan)',
+          certNote: 'Lesen memandu atau lesen industri hanya perlu dimasukkan jika ada. Bahagian ini disembunyikan automatik pada PDF jika kosong.',
+          s7: '7. Rujukan',
+          refReq: 'Tersedia atas permintaan',
+          refManual: 'Senarai manual',
+          preview: 'Pratonton Langsung A4',
+          previewHint: '1 kolum linear mesra ATS',
+          modalTitle: 'Kosongkan Semua Maklumat?',
+          modalDesc: 'Semua draf resume yang diisi akan dipadam daripada peranti ini.',
+          modalCancel: 'Batal',
+          modalConfirm: 'Ya, Kosongkan',
+          phSummary: 'Contoh: Eksekutif pentadbiran berpengalaman 3 tahun dalam pengurusan rekod, penyelarasan jadual dan khidmat pelanggan.',
+          phJobTitle: 'Jawatan',
+          phCompany: 'Nama Syarikat',
+          phJobLoc: 'Lokasi (pilihan)',
+          phPeriod: 'cth: Jan 2023 – Okt 2026',
+          phBullets: 'Satu baris = satu poin pencapaian / tugas',
+          phDegree: 'Kelayakan / Kursus (cth: Ijazah Sarjana Muda Pentadbiran)',
+          phSchool: 'Institusi / Universiti',
+          phEduPeriod: 'cth: 2019 – 2022',
+          phEduNote: 'CGPA / Nota ringkas (pilihan)',
+          phSkills: 'cth: Microsoft Excel, Pengurusan Data, Komunikasi, Penyelesaian Masalah',
+          phLangs: 'cth: Bahasa Melayu (Fasih), Bahasa Inggeris (Sederhana)',
+          phCerts: 'cth: Kursus Pengurusan Pejabat (2025)\nLesen Memandu D (jika ada)',
+          phRefs: 'cth: Encik Ahmad (Pengurus Operasi) – 01X-XXXXXXX',
+          pvSummary: 'Ringkasan Profil',
+          pvExp: 'Pengalaman Kerja',
+          pvEdu: 'Pendidikan',
+          pvSkills: 'Kemahiran & Bahasa',
+          pvSkillsSub: 'Kemahiran:',
+          pvLangSub: 'Bahasa:',
+          pvCerts: 'Sijil / Kursus',
+          pvRefs: 'Rujukan',
+          pvRefReq: 'Tersedia atas permintaan.',
+          pvEmptyName: 'NAMA PENUH ANDA',
+          pvEmptyMeta: 'Bandar, Negeri  |  No. Telefon  |  emel@contoh.com',
+          atsChecks: [
+            'Nama penuh diisi',
+            'Bandar/negeri, telefon & e-mel lengkap',
+            'Ringkasan profil diisi (min. 20 aksara)',
+            'Sekurang-kurangnya 1 pengalaman kerja',
+            'Sekurang-kurangnya 1 rekod pendidikan',
+            'Kemahiran diisi'
+          ],
+          toastSample: 'Contoh dummy Bahasa Melayu dimuatkan.',
+          toastCleared: 'Semua maklumat resume telah dikosongkan.',
+          toastPhotoLoaded: 'Gambar tempatan berjaya dimuat naik.',
+          toastPhotoSample: 'Siluet contoh neutral dipaparkan.',
+          toastPhotoRemoved: 'Gambar telah dibuang.',
+          toastLang: 'Bahasa ditukar kepada Bahasa Melayu.',
+          toastPrint: 'Membuka paparan cetak / simpan PDF A4...',
+          toastPhotoErr: 'Fail gambar tidak dapat dibaca.'
+        },
+        en: {
+          title: 'ATS Resume Builder',
+          subtitle: '100% in your browser (no data sent to external servers, PDPA-friendly).',
+          sample: 'Load Sample Data',
+          clear: 'Clear All',
+          print: 'Download / Print PDF',
+          template: 'Choose ATS-Friendly Template',
+          tplClassic: 'ATS Classic',
+          tplClassicDesc: 'Black & white, safest',
+          tplModern: 'Clean Modern',
+          tplModernDesc: 'Soft navy blue',
+          tplCompact: 'Compact 1-Page',
+          tplCompactDesc: 'Teal accent',
+          order: 'Section Order',
+          expFirst: 'Experience First',
+          eduFirst: 'Education First',
+          privacy: 'Saved locally on device',
+          atsTitle: 'ATS Completeness Check',
+          s1: '1. Personal Information',
+          fullName: 'Full Name *',
+          targetRole: 'Target Job Title (Optional)',
+          location: 'City & State *',
+          phone: 'Phone Number *',
+          email: 'Email *',
+          link: 'LinkedIn / Portfolio (Optional)',
+          showPhoto: 'Show Passport Photo (Optional)',
+          photoNote: 'Hidden by default for maximum ATS compatibility. Photo stays on your device.',
+          uploadPhoto: 'Upload Photo',
+          samplePhoto: 'Preview Sample',
+          removePhoto: 'Remove',
+          s2: '2. Profile Summary',
+          s3: '3. Work Experience',
+          add: 'Add',
+          remove: 'Remove',
+          expHint: 'One line = one bullet point.',
+          s4: '4. Education',
+          s5: '5. Skills & Languages',
+          skills: 'Skills (comma-separated)',
+          languages: 'Languages',
+          s6: '6. Certifications & Courses (Optional)',
+          certNote: 'Include driving license or industry license only if applicable. Hidden automatically on PDF when empty.',
+          s7: '7. References',
+          refReq: 'Available upon request',
+          refManual: 'Manual list',
+          preview: 'Live A4 Preview',
+          previewHint: 'Single-column ATS linear layout',
+          modalTitle: 'Clear All Information?',
+          modalDesc: 'All resume draft fields will be erased from this device.',
+          modalCancel: 'Cancel',
+          modalConfirm: 'Yes, Clear All',
+          phSummary: 'Example: Detail-oriented administrative executive with 3 years of experience in records management, scheduling, and customer support.',
+          phJobTitle: 'Job Title',
+          phCompany: 'Company Name',
+          phJobLoc: 'Location (optional)',
+          phPeriod: 'e.g. Jan 2023 – Oct 2026',
+          phBullets: 'One line = one achievement / responsibility bullet',
+          phDegree: 'Qualification / Degree (e.g. Bachelor of Business Administration)',
+          phSchool: 'Institution / University',
+          phEduPeriod: 'e.g. 2019 – 2022',
+          phEduNote: 'CGPA / Short note (optional)',
+          phSkills: 'e.g. Microsoft Excel, Data Entry, Communication, Problem Solving',
+          phLangs: 'e.g. Bahasa Melayu (Fluent), English (Proficient)',
+          phCerts: 'e.g. Office Administration Certificate (2025)\nDriving License D (if applicable)',
+          phRefs: 'e.g. Mr. Ahmad (Operations Manager) – 01X-XXXXXXX',
+          pvSummary: 'Profile Summary',
+          pvExp: 'Work Experience',
+          pvEdu: 'Education',
+          pvSkills: 'Skills & Languages',
+          pvSkillsSub: 'Skills:',
+          pvLangSub: 'Languages:',
+          pvCerts: 'Certifications & Courses',
+          pvRefs: 'References',
+          pvRefReq: 'Available upon request.',
+          pvEmptyName: 'YOUR FULL NAME',
+          pvEmptyMeta: 'City, State  |  Phone Number  |  email@example.com',
+          atsChecks: [
+            'Full name provided',
+            'City/state, phone & email complete',
+            'Profile summary filled (min. 20 chars)',
+            'At least 1 work experience entry',
+            'At least 1 education entry',
+            'Skills provided'
+          ],
+          toastSample: 'English sample dummy data loaded.',
+          toastCleared: 'All resume fields have been cleared.',
+          toastPhotoLoaded: 'Local photo uploaded successfully.',
+          toastPhotoSample: 'Neutral sample silhouette displayed.',
+          toastPhotoRemoved: 'Photo removed.',
+          toastLang: 'Language switched to English.',
+          toastPrint: 'Opening A4 print / save PDF view...',
+          toastPhotoErr: 'Could not read image file.'
+        }
+      };
+
+      const SAMPLES = {
+        bm: {
+          fullName: 'Aiman Hakim Bin Roslan',
+          targetRole: 'Eksekutif Pentadbiran & Operasi',
+          location: 'Ayer Keroh, Melaka',
+          phone: '01X-000 1234',
+          email: 'aiman.hakim@contoh.my',
+          link: 'linkedin.com/in/aiman-hakim-contoh',
+          summary: 'Eksekutif pentadbiran berpengalaman lebih 3 tahun dalam pengurusan rekod pejabat, penyelarasan jadual mesyuarat serta sokongan pelanggan. Mahir menggunakan Microsoft Office dan Google Workspace dengan ketelitian tinggi.',
+          experiences: [
+            {
+              title: 'Eksekutif Pentadbiran',
+              company: 'Syarikat Maju Jaya Sdn Bhd',
+              location: 'Melaka',
+              period: 'Mac 2023 – Okt 2026',
+              bullets: 'Mengurus rekod fail staf dan dokumentasi tuntutan bulanan dengan kadar ketepatan 99%.\nMenyelaras jadual latihan dalaman serta logistik mesyuarat untuk lebih 40 kakitangan.\nMenyediakan laporan ringkasan operasi mingguan menggunakan Microsoft Excel.'
+            },
+            {
+              title: 'Kerani Operasi',
+              company: 'Koperasi Harmoni Melaka',
+              location: 'Melaka Tengah',
+              period: 'Jul 2021 – Feb 2023',
+              bullets: 'Membantu kemasukan data pesanan pelanggan dan penyemakan invois harian.\nMengendalikan pertanyaan pelanggan melalui telefon dan e-mel secara profesional.'
+            }
+          ],
+          education: [
+            {
+              degree: 'Diploma Pengurusan Perniagaan',
+              school: 'Politeknik Merlimau Melaka',
+              period: '2018 – 2021',
+              note: 'CGPA 3.45'
+            }
+          ],
+          skills: 'Microsoft Excel, Google Workspace, Pengurusan Rekod, Khidmat Pelanggan, Koordinasi Jadual, Komunikasi',
+          languages: 'Bahasa Melayu (Fasih), Bahasa Inggeris (Sederhana)',
+          certs: 'Kursus Asas Pengurusan Pejabat & Data (2025)\nLesen Memandu D',
+          refMode: 'request',
+          refsText: ''
+        },
+        en: {
+          fullName: 'Aiman Hakim Bin Roslan',
+          targetRole: 'Administration & Operations Executive',
+          location: 'Ayer Keroh, Melaka',
+          phone: '01X-000 1234',
+          email: 'aiman.hakim@example.com',
+          link: 'linkedin.com/in/aiman-hakim-example',
+          summary: 'Detail-oriented administration executive with 3+ years of experience in records management, meeting coordination, and customer support. Proficient in Microsoft Office and Google Workspace.',
+          experiences: [
+            {
+              title: 'Administration Executive',
+              company: 'Maju Jaya Sdn Bhd',
+              location: 'Melaka',
+              period: 'Mar 2023 – Oct 2026',
+              bullets: 'Maintained staff records and monthly claim documentation with 99% accuracy.\nCoordinated internal training schedules and meeting logistics for 40+ employees.\nPrepared weekly operations summary reports using Microsoft Excel.'
+            },
+            {
+              title: 'Operations Clerk',
+              company: 'Koperasi Harmoni Melaka',
+              location: 'Melaka Tengah',
+              period: 'Jul 2021 – Feb 2023',
+              bullets: 'Handled daily order data entry and invoice verification.\nManaged customer inquiries via phone and email promptly and professionally.'
+            }
+          ],
+          education: [
+            {
+              degree: 'Diploma in Business Management',
+              school: 'Politeknik Merlimau Melaka',
+              period: '2018 – 2021',
+              note: 'CGPA 3.45'
+            }
+          ],
+          skills: 'Microsoft Excel, Google Workspace, Records Management, Customer Support, Scheduling, Communication',
+          languages: 'Bahasa Melayu (Fluent), English (Proficient)',
+          certs: 'Office Administration & Data Fundamentals Certificate (2025)\nDriving License D',
+          refMode: 'request',
+          refsText: ''
+        }
+      };
+
+      function emptyState() {
+        return {
+          lang: 'bm',
+          template: 'classic',
+          order: 'exp',
+          showPhoto: false,
+          photoData: '',
+          photoIsSample: false,
+          fullName: '',
+          targetRole: '',
+          location: '',
+          phone: '',
+          email: '',
+          link: '',
+          summary: '',
+          experiences: [{ title: '', company: '', location: '', period: '', bullets: '' }],
+          education: [{ degree: '', school: '', period: '', note: '' }],
+          skills: '',
+          languages: '',
+          certs: '',
+          refMode: 'request',
+          refsText: ''
+        };
+      }
+
+      let state = emptyState();
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            state = Object.assign(emptyState(), parsed);
+            if (!Array.isArray(state.experiences) || !state.experiences.length) state.experiences = emptyState().experiences;
+            if (!Array.isArray(state.education) || !state.education.length) state.education = emptyState().education;
+          }
+        }
+      } catch (_) {}
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('rb-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function t() { return I18N[state.lang] || I18N.bm; }
+
+      function applyStaticLabels() {
+        const L = t();
+        const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setText('rb-title', L.title);
+        setText('rb-subtitle', L.subtitle);
+        setText('rb-lbl-sample', L.sample);
+        setText('rb-lbl-clear', L.clear);
+        setText('rb-lbl-print', L.print);
+        setText('rb-lbl-template', L.template);
+        setText('rb-tpl-classic-name', L.tplClassic);
+        setText('rb-tpl-classic-desc', L.tplClassicDesc);
+        setText('rb-tpl-modern-name', L.tplModern);
+        setText('rb-tpl-modern-desc', L.tplModernDesc);
+        setText('rb-tpl-compact-name', L.tplCompact);
+        setText('rb-tpl-compact-desc', L.tplCompactDesc);
+        setText('rb-lbl-order', L.order);
+        setText('rb-order-exp', L.expFirst);
+        setText('rb-order-edu', L.eduFirst);
+        setText('rb-lbl-privacy', L.privacy);
+        setText('rb-s1-title', L.s1);
+        setText('rb-lbl-fullName', L.fullName);
+        setText('rb-lbl-targetRole', L.targetRole);
+        setText('rb-lbl-location', L.location);
+        setText('rb-lbl-phone', L.phone);
+        setText('rb-lbl-email', L.email);
+        setText('rb-lbl-link', L.link);
+        setText('rb-lbl-showPhoto', L.showPhoto);
+        setText('rb-lbl-photoNote', L.photoNote);
+        setText('rb-lbl-uploadPhoto', L.uploadPhoto);
+        setText('rb-lbl-samplePhoto', L.samplePhoto);
+        setText('rb-lbl-removePhoto', L.removePhoto);
+        setText('rb-s2-title', L.s2);
+        setText('rb-s3-title', L.s3);
+        setText('rb-lbl-addExp', L.add);
+        setText('rb-lbl-expHint', L.expHint);
+        setText('rb-s4-title', L.s4);
+        setText('rb-lbl-addEdu', L.add);
+        setText('rb-s5-title', L.s5);
+        setText('rb-lbl-skills', L.skills);
+        setText('rb-lbl-languages', L.languages);
+        setText('rb-s6-title', L.s6);
+        setText('rb-lbl-certNote', L.certNote);
+        setText('rb-s7-title', L.s7);
+        setText('rb-lbl-refReq', L.refReq);
+        setText('rb-lbl-refManual', L.refManual);
+        setText('rb-lbl-preview', L.preview);
+        setText('rb-lbl-previewHint', L.previewHint);
+        setText('rb-modal-title', L.modalTitle);
+        setText('rb-modal-desc', L.modalDesc);
+        setText('rb-modal-cancel', L.modalCancel);
+        setText('rb-modal-confirm', L.modalConfirm);
+
+        const atsTitleSpan = document.querySelector('#rb-ats-title span');
+        if (atsTitleSpan) atsTitleSpan.textContent = L.atsTitle;
+
+        document.getElementById('rb-summary').placeholder = L.phSummary;
+        document.getElementById('rb-skills').placeholder = L.phSkills;
+        document.getElementById('rb-languages').placeholder = L.phLangs;
+        document.getElementById('rb-certs').placeholder = L.phCerts;
+        document.getElementById('rb-refs-text').placeholder = L.phRefs;
+
+        // Language switch styling
+        const isBm = state.lang === 'bm';
+        document.getElementById('rb-lang-bm').className = 'px-3 py-1.5 rounded-lg transition ' + (isBm ? 'bg-blue-600 text-white' : 'text-slate-600 hover:text-slate-900');
+        document.getElementById('rb-lang-en').className = 'px-3 py-1.5 rounded-lg transition ' + (!isBm ? 'bg-blue-600 text-white' : 'text-slate-600 hover:text-slate-900');
+
+        // Template buttons styling
+        document.querySelectorAll('.rb-tpl-btn').forEach(btn => {
+          const active = btn.dataset.tpl === state.template;
+          btn.classList.toggle('border-2', active);
+          btn.classList.toggle('border-blue-600', active);
+          btn.classList.toggle('bg-blue-50', active);
+          btn.classList.toggle('text-blue-900', active);
+          btn.classList.toggle('border', !active);
+          btn.classList.toggle('border-slate-200', !active);
+          btn.classList.toggle('bg-white', !active);
+          btn.classList.toggle('text-slate-700', !active);
+        });
+
+        // Order buttons styling
+        const expFirst = state.order !== 'edu';
+        document.getElementById('rb-order-exp').className = 'flex-1 sm:flex-none px-3 py-2 rounded-lg transition ' + (expFirst ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900');
+        document.getElementById('rb-order-edu').className = 'flex-1 sm:flex-none px-3 py-2 rounded-lg transition ' + (!expFirst ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900');
+      }
+
+      function syncInputsFromState() {
+        document.getElementById('rb-fullName').value = state.fullName;
+        document.getElementById('rb-targetRole').value = state.targetRole;
+        document.getElementById('rb-location').value = state.location;
+        document.getElementById('rb-phone').value = state.phone;
+        document.getElementById('rb-email').value = state.email;
+        document.getElementById('rb-link').value = state.link;
+        document.getElementById('rb-show-photo').checked = !!state.showPhoto;
+        document.getElementById('rb-photo-controls').classList.toggle('hidden', !state.showPhoto);
+        document.getElementById('rb-summary').value = state.summary;
+        document.getElementById('rb-skills').value = state.skills;
+        document.getElementById('rb-languages').value = state.languages;
+        document.getElementById('rb-certs').value = state.certs;
+        document.getElementById('rb-refs-text').value = state.refsText;
+        document.querySelectorAll('input[name="rb-ref-mode"]').forEach(r => { r.checked = r.value === state.refMode; });
+        document.getElementById('rb-refs-text').classList.toggle('hidden', state.refMode !== 'manual');
+      }
+
+      function renderExpList() {
+        const L = t();
+        const box = document.getElementById('rb-exp-list');
+        box.innerHTML = '';
+        state.experiences.forEach((exp, idx) => {
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-slate-600">#${idx + 1}</span>
+              ${state.experiences.length > 1 ? `<button type="button" data-rm-exp="${idx}" class="text-[11px] font-semibold text-red-600 hover:underline">${esc(L.remove)}</button>` : ''}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input data-exp-field="title" data-idx="${idx}" type="text" value="${esc(exp.title)}" placeholder="${esc(L.phJobTitle)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input data-exp-field="company" data-idx="${idx}" type="text" value="${esc(exp.company)}" placeholder="${esc(L.phCompany)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input data-exp-field="location" data-idx="${idx}" type="text" value="${esc(exp.location)}" placeholder="${esc(L.phJobLoc)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input data-exp-field="period" data-idx="${idx}" type="text" value="${esc(exp.period)}" placeholder="${esc(L.phPeriod)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            </div>
+            <textarea data-exp-field="bullets" data-idx="${idx}" rows="3" placeholder="${esc(L.phBullets)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">${esc(exp.bullets)}</textarea>
+          `;
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll('[data-exp-field]').forEach(el => {
+          el.addEventListener('input', () => {
+            state.experiences[Number(el.dataset.idx)][el.dataset.expField] = el.value;
+            saveState();
+            renderPreviewAndAts();
+          });
+        });
+        box.querySelectorAll('[data-rm-exp]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.experiences.splice(Number(btn.dataset.rmExp), 1);
+            saveState();
+            renderExpList();
+            renderPreviewAndAts();
+          });
+        });
+      }
+
+      function renderEduList() {
+        const L = t();
+        const box = document.getElementById('rb-edu-list');
+        box.innerHTML = '';
+        state.education.forEach((edu, idx) => {
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-slate-600">#${idx + 1}</span>
+              ${state.education.length > 1 ? `<button type="button" data-rm-edu="${idx}" class="text-[11px] font-semibold text-red-600 hover:underline">${esc(L.remove)}</button>` : ''}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input data-edu-field="degree" data-idx="${idx}" type="text" value="${esc(edu.degree)}" placeholder="${esc(L.phDegree)}" class="sm:col-span-2 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input data-edu-field="school" data-idx="${idx}" type="text" value="${esc(edu.school)}" placeholder="${esc(L.phSchool)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input data-edu-field="period" data-idx="${idx}" type="text" value="${esc(edu.period)}" placeholder="${esc(L.phEduPeriod)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+              <input data-edu-field="note" data-idx="${idx}" type="text" value="${esc(edu.note)}" placeholder="${esc(L.phEduNote)}" class="sm:col-span-2 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs" />
+            </div>
+          `;
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll('[data-edu-field]').forEach(el => {
+          el.addEventListener('input', () => {
+            state.education[Number(el.dataset.idx)][el.dataset.eduField] = el.value;
+            saveState();
+            renderPreviewAndAts();
+          });
+        });
+        box.querySelectorAll('[data-rm-edu]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.education.splice(Number(btn.dataset.rmEdu), 1);
+            saveState();
+            renderEduList();
+            renderPreviewAndAts();
+          });
+        });
+      }
+
+      function renderPreviewAndAts() {
+        const L = t();
+        const sheet = document.getElementById('resume-sheet');
+        sheet.className = 'rb-sheet tpl-' + state.template;
+
+        const contactParts = [state.location, state.phone, state.email, state.link].map(s => s.trim()).filter(Boolean);
+        const contactHtml = contactParts.length ? contactParts.map(esc).join(' &nbsp;|&nbsp; ') : esc(L.pvEmptyMeta);
+
+        let photoHtml = '';
+        if (state.showPhoto) {
+          if (state.photoData) {
+            photoHtml = `<div class="rb-photo-box"><img src="${state.photoData}" alt="Passport Photo" /></div>`;
+          } else if (state.photoIsSample) {
+            photoHtml = `<div class="rb-photo-box">${NEUTRAL_AVATAR_SVG}</div>`;
+          }
+        }
+
+        const expEntries = state.experiences.filter(e => e.title.trim() || e.company.trim() || e.bullets.trim());
+        const expHtml = expEntries.length ? `
+          <section>
+            <h4 class="rb-sec-title">${esc(L.pvExp)}</h4>
+            ${expEntries.map(e => {
+              const lines = String(e.bullets || '').split(/\r?\n/).map(x => x.trim().replace(/^[-•*]\s*/, '')).filter(Boolean);
+              const subParts = [e.company, e.location].map(s => s.trim()).filter(Boolean).map(esc).join(', ');
+              return `<div class="rb-item">
+                <div class="rb-item-head">
+                  <span class="rb-item-title">${esc(e.title)}</span>
+                  <span class="rb-item-date">${esc(e.period)}</span>
+                </div>
+                ${subParts ? `<div class="rb-item-sub">${subParts}</div>` : ''}
+                ${lines.length ? `<ul class="rb-bullets">${lines.map(li => `<li>${esc(li)}</li>`).join('')}</ul>` : ''}
+              </div>`;
+            }).join('')}
+          </section>` : '';
+
+        const eduEntries = state.education.filter(e => e.degree.trim() || e.school.trim());
+        const eduHtml = eduEntries.length ? `
+          <section>
+            <h4 class="rb-sec-title">${esc(L.pvEdu)}</h4>
+            ${eduEntries.map(e => `
+              <div class="rb-item">
+                <div class="rb-item-head">
+                  <span class="rb-item-title">${esc(e.degree)}</span>
+                  <span class="rb-item-date">${esc(e.period)}</span>
+                </div>
+                ${(e.school || e.note) ? `<div class="rb-item-sub">${esc(e.school)}${e.school && e.note ? ' — ' : ''}${esc(e.note)}</div>` : ''}
+              </div>`).join('')}
+          </section>` : '';
+
+        const summaryHtml = state.summary.trim() ? `
+          <section>
+            <h4 class="rb-sec-title">${esc(L.pvSummary)}</h4>
+            <p>${esc(state.summary).replace(/\r?\n/g, '<br />')}</p>
+          </section>` : '';
+
+        const skillsHtml = (state.skills.trim() || state.languages.trim()) ? `
+          <section>
+            <h4 class="rb-sec-title">${esc(L.pvSkills)}</h4>
+            ${state.skills.trim() ? `<p><strong>${esc(L.pvSkillsSub)}</strong> ${esc(state.skills)}</p>` : ''}
+            ${state.languages.trim() ? `<p style="margin-top:3px;"><strong>${esc(L.pvLangSub)}</strong> ${esc(state.languages)}</p>` : ''}
+          </section>` : '';
+
+        const certLines = String(state.certs || '').split(/\r?\n/).map(x => x.trim().replace(/^[-•*]\s*/, '')).filter(Boolean);
+        const certsHtml = certLines.length ? `
+          <section>
+            <h4 class="rb-sec-title">${esc(L.pvCerts)}</h4>
+            <ul class="rb-bullets">${certLines.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+          </section>` : '';
+
+        const refsHtml = state.refMode === 'request'
+          ? `<section><h4 class="rb-sec-title">${esc(L.pvRefs)}</h4><p>${esc(L.pvRefReq)}</p></section>`
+          : (state.refsText.trim()
+              ? `<section><h4 class="rb-sec-title">${esc(L.pvRefs)}</h4><p>${esc(state.refsText).replace(/\r?\n/g, '<br />')}</p></section>`
+              : '');
+
+        const middleHtml = state.order === 'edu' ? (eduHtml + expHtml) : (expHtml + eduHtml);
+
+        sheet.innerHTML = `
+          <div class="rb-header">
+            <div class="rb-header-flex">
+              <div style="min-width:0;flex:1;">
+                <div class="rb-name">${esc(state.fullName.trim() || L.pvEmptyName)}</div>
+                ${state.targetRole.trim() ? `<div class="rb-target">${esc(state.targetRole.trim())}</div>` : ''}
+                <div class="rb-contact">${contactHtml}</div>
+              </div>
+              ${photoHtml}
+            </div>
+          </div>
+          ${summaryHtml}
+          ${middleHtml}
+          ${skillsHtml}
+          ${certsHtml}
+          ${refsHtml}
+        `;
+
+        // ATS 6-criteria checklist
+        const checks = [
+          state.fullName.trim().length > 0,
+          state.location.trim().length > 0 && state.phone.trim().length > 0 && state.email.trim().length > 0,
+          state.summary.trim().length >= 20,
+          expEntries.length >= 1,
+          eduEntries.length >= 1,
+          state.skills.trim().length > 0
+        ];
+        const passed = checks.filter(Boolean).length;
+        const pct = Math.round((passed / 6) * 100);
+        document.getElementById('rb-ats-score').textContent = `${passed} / 6`;
+        document.getElementById('rb-ats-score').className =
+          'px-2.5 py-0.5 rounded-full text-xs font-bold ' +
+          (passed === 6 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700');
+        document.getElementById('rb-ats-bar').style.width = pct + '%';
+
+        const listEl = document.getElementById('rb-ats-list');
+        listEl.innerHTML = checks.map((ok, i) => `
+          <li class="flex items-center gap-2 ${ok ? 'text-emerald-700 font-medium' : 'text-slate-500'}">
+            <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${ok ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500'}">${ok ? '✓' : ''}</span>
+            <span>${esc(L.atsChecks[i])}</span>
+          </li>`).join('');
+      }
+
+      // Bind static inputs
+      [
+        ['rb-fullName', 'fullName'],
+        ['rb-targetRole', 'targetRole'],
+        ['rb-location', 'location'],
+        ['rb-phone', 'phone'],
+        ['rb-email', 'email'],
+        ['rb-link', 'link'],
+        ['rb-summary', 'summary'],
+        ['rb-skills', 'skills'],
+        ['rb-languages', 'languages'],
+        ['rb-certs', 'certs'],
+        ['rb-refs-text', 'refsText']
+      ].forEach(([id, key]) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          state[key] = e.target.value;
+          saveState();
+          renderPreviewAndAts();
+        });
+      });
+
+      // Reference mode
+      document.querySelectorAll('input[name="rb-ref-mode"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          state.refMode = e.target.value;
+          document.getElementById('rb-refs-text').classList.toggle('hidden', state.refMode !== 'manual');
+          saveState();
+          renderPreviewAndAts();
+        });
+      });
+
+      // Language switch (also updates dummy data if user had dummy active or empty? Keep user text untouched; switch UI/headings/toasts!)
+      function setLang(lang) {
+        if (state.lang === lang) return;
+        const prevSample = SAMPLES[state.lang];
+        const wasExactSample = state.fullName === prevSample.fullName && state.summary === prevSample.summary;
+        state.lang = lang;
+        if (wasExactSample) {
+          Object.assign(state, JSON.parse(JSON.stringify(SAMPLES[lang])));
+        }
+        saveState();
+        applyStaticLabels();
+        syncInputsFromState();
+        renderExpList();
+        renderEduList();
+        renderPreviewAndAts();
+        showToast(t().toastLang);
+      }
+      document.getElementById('rb-lang-bm').addEventListener('click', () => setLang('bm'));
+      document.getElementById('rb-lang-en').addEventListener('click', () => setLang('en'));
+
+      // Template selector
+      document.querySelectorAll('.rb-tpl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.template = btn.dataset.tpl;
+          saveState();
+          applyStaticLabels();
+          renderPreviewAndAts();
+        });
+      });
+
+      // Order toggle
+      document.getElementById('rb-order-exp').addEventListener('click', () => {
+        state.order = 'exp';
+        saveState();
+        applyStaticLabels();
+        renderPreviewAndAts();
+      });
+      document.getElementById('rb-order-edu').addEventListener('click', () => {
+        state.order = 'edu';
+        saveState();
+        applyStaticLabels();
+        renderPreviewAndAts();
+      });
+
+      // Photo controls
+      document.getElementById('rb-show-photo').addEventListener('change', (e) => {
+        state.showPhoto = e.target.checked;
+        document.getElementById('rb-photo-controls').classList.toggle('hidden', !state.showPhoto);
+        saveState();
+        renderPreviewAndAts();
+      });
+      document.getElementById('rb-photo-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.photoData = String(reader.result || '');
+          state.photoIsSample = false;
+          state.showPhoto = true;
+          saveState();
+          syncInputsFromState();
+          renderPreviewAndAts();
+          showToast(t().toastPhotoLoaded);
+        };
+        reader.onerror = () => showToast(t().toastPhotoErr);
+        reader.readAsDataURL(file);
+      });
+      document.getElementById('rb-btn-sample-photo').addEventListener('click', () => {
+        state.photoData = '';
+        state.photoIsSample = true;
+        state.showPhoto = true;
+        saveState();
+        syncInputsFromState();
+        renderPreviewAndAts();
+        showToast(t().toastPhotoSample);
+      });
+      document.getElementById('rb-btn-remove-photo').addEventListener('click', () => {
+        state.photoData = '';
+        state.photoIsSample = false;
+        document.getElementById('rb-photo-input').value = '';
+        saveState();
+        renderPreviewAndAts();
+        showToast(t().toastPhotoRemoved);
+      });
+
+      // Add experience / education
+      document.getElementById('rb-add-exp').addEventListener('click', () => {
+        state.experiences.push({ title: '', company: '', location: '', period: '', bullets: '' });
+        saveState();
+        renderExpList();
+        renderPreviewAndAts();
+      });
+      document.getElementById('rb-add-edu').addEventListener('click', () => {
+        state.education.push({ degree: '', school: '', period: '', note: '' });
+        saveState();
+        renderEduList();
+        renderPreviewAndAts();
+      });
+
+      // Load Sample Data
+      document.getElementById('rb-btn-sample').addEventListener('click', () => {
+        const sample = JSON.parse(JSON.stringify(SAMPLES[state.lang]));
+        Object.assign(state, sample);
+        saveState();
+        syncInputsFromState();
+        renderExpList();
+        renderEduList();
+        renderPreviewAndAts();
+        showToast(t().toastSample);
+      });
+
+      // Clear All modal
+      const modal = document.getElementById('rb-modal');
+      document.getElementById('rb-btn-clear').addEventListener('click', () => modal.classList.add('open'));
+      document.getElementById('rb-modal-cancel').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      document.getElementById('rb-modal-confirm').addEventListener('click', () => {
+        const keepLang = state.lang;
+        const keepTpl = state.template;
+        state = emptyState();
+        state.lang = keepLang;
+        state.template = keepTpl;
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        modal.classList.remove('open');
+        applyStaticLabels();
+        syncInputsFromState();
+        renderExpList();
+        renderEduList();
+        renderPreviewAndAts();
+        showToast(t().toastCleared);
+      });
+
+      // Print / Save PDF
+      document.getElementById('rb-btn-print').addEventListener('click', () => {
+        showToast(t().toastPrint);
+        setTimeout(() => window.print(), 250);
+      });
+
+      // Initial render
+      applyStaticLabels();
+      syncInputsFromState();
+      renderExpList();
+      renderEduList();
+      renderPreviewAndAts();
+      if (window.lucide) lucide.createIcons();
+    })();
   </script>
 </body>
 </html>
